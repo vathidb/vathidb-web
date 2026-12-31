@@ -2,7 +2,14 @@ import { useId } from "react";
 
 // The lattice mark: eight tiles around a centre, turned 45 degrees.
 const ring = [
-  [17, 17], [40, 17], [63, 17], [63, 40], [63, 63], [40, 63], [17, 63], [17, 40],
+  [17, 17],
+  [40, 17],
+  [63, 17],
+  [63, 40],
+  [63, 63],
+  [40, 63],
+  [17, 63],
+  [17, 40],
 ];
 
 const tile = (x: number, y: number, s: number, r: number) =>

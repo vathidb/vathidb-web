@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
+// Static export for Cloudflare Workers static assets; headers and redirects live in public/_headers and public/_redirects.
 const config: NextConfig = {
+  output: "export",
   poweredByHeader: false,
+  images: { unoptimized: true },
   turbopack: { root: import.meta.dirname },
-  // The old page addresses now lead to the home page.
-  redirects: async () =>
-    ["/home", "/home-2"].map((source) => ({ source, destination: "/", permanent: true })),
 };
 
 export default config;

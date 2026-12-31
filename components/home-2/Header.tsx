@@ -23,7 +23,10 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <ButtonLink href={links.repo} label="GitHub" className="max-md:hidden" />
+        <div className="flex gap-2 max-md:hidden">
+          <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
+          <ButtonLink href={links.repo} label="GitHub" />
+        </div>
         <Menu />
       </nav>
     </header>

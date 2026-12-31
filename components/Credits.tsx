@@ -1,7 +1,7 @@
 const developer = [
   { label: "poojagosika.com", href: "https://poojagosika.com" },
   { label: "@0xPoojaDev", href: "https://x.com/0xPoojaDev" },
-  { label: "pooja0xdev@gmail.com", href: "mailto:pooja0xdev@gmail.com" },
+  { label: "pooja@vathidb.com", href: "mailto:pooja@vathidb.com" },
 ];
 
 type Props = { className?: string; linkColour: string };

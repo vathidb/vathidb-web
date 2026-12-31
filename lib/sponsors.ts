@@ -1,5 +1,7 @@
+import { site } from "@/lib/site";
+
 // Sponsors write in to book a spot; there is no checkout on the site.
-export const sponsorMail = `mailto:pooja0xdev@gmail.com?subject=${encodeURIComponent("Sponsoring VathiDB")}`;
+export const sponsorMail = `mailto:pooja@vathidb.com?subject=${encodeURIComponent("Sponsoring VathiDB")}`;
 
 export type Sponsor = { name: string; tagline: string; logo: string; href: string };
 
@@ -23,4 +25,4 @@ export const tracked = (href: string) => {
   return url.toString();
 };
 
-export const coffee = "";
+export const coffee = site.support;
