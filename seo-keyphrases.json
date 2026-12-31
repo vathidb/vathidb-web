@@ -1,7 +1,7 @@
 {
   "/": "encrypted database",
   "/privacy": "privacy",
-  "/docs": "introduction",
+  "/docs": "docs",
   "/docs/quick-start": "quick start",
   "/docs/documents": "queries",
   "/docs/access": "keys",
