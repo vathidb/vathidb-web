@@ -1,7 +1,6 @@
-import { Symbol } from "@/components/home-2/Symbol";
-import { links } from "@/lib/links";
+import { Symbol } from "@/components/Symbol";
 import { ShieldArt } from "./art/ShieldArt";
-import { ButtonLink } from "./ButtonLink";
+import { MainActions } from "./MainActions";
 
 // A window onto the light: the wide shadow hides the light around the panel.
 export function FinalCall() {
@@ -28,10 +27,7 @@ export function FinalCall() {
           <h2 id="final-call" className="max-w-[14ch] flush-left text-display text-balance">
             Read the code and try it
           </h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <ButtonLink href={links.repo} label="View on GitHub" />
-            <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
-          </div>
+          <MainActions className="mt-6" />
         </div>
         <div className="shaded max-md:hidden">
           <ShieldArt label="Tested against 7 attacks" className="size-32 md:size-40" />

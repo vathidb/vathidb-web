@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-const repo = "https://github.com/vathidb/vathidb-rust";
+const { repo } = site;
 
 export const links = {
   repo,

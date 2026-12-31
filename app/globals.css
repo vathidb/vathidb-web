@@ -2,7 +2,7 @@
 @import "./tokens.css";
 @import "./attacks.css";
 @source "./";
-@source "../../components/home-2";
+@source "../components";
 
 @layer base {
   html {

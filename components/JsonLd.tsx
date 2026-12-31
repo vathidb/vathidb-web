@@ -11,7 +11,7 @@ const graph = {
       name: site.name,
       alternateName: site.alternateNames,
       url: site.url,
-      logo: `${site.url}/icon-512.png`,
+      logo: `${site.url}/icons/512.png`,
       email: site.contact,
       sameAs: site.sameAs,
     },

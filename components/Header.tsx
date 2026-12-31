@@ -1,4 +1,4 @@
-import { Logo } from "@/components/home-2/Logo";
+import { Logo } from "@/components/Logo";
 import { links } from "@/lib/links";
 import { ButtonLink } from "./ButtonLink";
 import { Menu } from "./Menu";
