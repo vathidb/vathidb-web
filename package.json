@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "postbuild": "node scripts/indexnow.mjs",
+    "seo": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

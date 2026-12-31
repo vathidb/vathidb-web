@@ -34,7 +34,7 @@ const columns = [
 ];
 
 const menu = [
-  { label: "Contact", href: "mailto:pooja0xdev@gmail.com" },
+  { label: "Contact", href: "mailto:contact@vathidb.com" },
   { label: "Docs", href: links.docs },
   { label: "File Format", href: links.format },
   { label: "Benchmarks", href: links.benchmarks },
