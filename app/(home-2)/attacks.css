@@ -1,0 +1,143 @@
+/* Each attack drawing plays its attack once per turn; without motion it shows the result. */
+@media (prefers-reduced-motion: no-preference) {
+  .play-draw {
+    stroke-dasharray: 1;
+    animation: draw 6s ease-in-out infinite backwards;
+  }
+  .play-old {
+    animation: old-bit 6s ease-in-out infinite backwards;
+  }
+  .play-new {
+    animation: new-bit 6s ease-in-out infinite backwards;
+  }
+  .play-write {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: write 6s ease-in-out infinite backwards;
+  }
+  .play-pen {
+    animation: pen 6s ease-in-out infinite backwards;
+  }
+  .play-there {
+    animation: there 6s ease-in-out infinite backwards;
+  }
+  .play-back {
+    animation: back 6s ease-in-out infinite backwards;
+  }
+  .play-return {
+    animation: return 6s ease-in-out infinite backwards;
+  }
+  .play-turn {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: turn 6s ease-in-out infinite backwards;
+  }
+}
+
+@keyframes draw {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes old-bit {
+  0%,
+  12% {
+    opacity: 1;
+  }
+  18%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes new-bit {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  18%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes write {
+  0%,
+  5% {
+    transform: scaleX(0);
+  }
+  45%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pen {
+  0%,
+  5% {
+    transform: translateX(-116px);
+  }
+  45%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes there {
+  0%,
+  12%,
+  92%,
+  100% {
+    transform: none;
+  }
+  42%,
+  62% {
+    transform: translateX(172px);
+  }
+}
+
+@keyframes back {
+  0%,
+  12%,
+  92%,
+  100% {
+    transform: none;
+  }
+  42%,
+  62% {
+    transform: translateX(-172px);
+  }
+}
+
+@keyframes return {
+  0%,
+  8% {
+    transform: translate(160px, -100px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes turn {
+  0%,
+  12% {
+    transform: none;
+  }
+  55%,
+  100% {
+    transform: rotate(-360deg);
+  }
+}

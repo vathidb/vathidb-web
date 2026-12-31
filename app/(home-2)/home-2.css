@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@import "./tokens.css";
+@import "./attacks.css";
+@source "./";
+@source "../../components/home-2";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply motion-safe:scroll-smooth;
+
+    /* The page stays still behind the open phone menu. */
+    @apply max-md:has-[#menu:not([inert])]:overflow-hidden;
+
+    /* All sizes follow this: laptops get the smallest page, wide screens a larger one. */
+    @apply md:text-[80%] lg:text-[clamp(64%,0.82vw,80%)];
+  }
+
+  body {
+    @apply bg-night font-sans text-small text-text antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-text;
+  }
+}
+
+/* A byte's value sets how bright its square is. */
+@utility bg-inked {
+  background-color: color-mix(in oklab, var(--ink) var(--amount), var(--color-night));
+}
+
+/* Centres a row at the page width, with the same margin on both sides. */
+@utility page-width {
+  @apply mx-auto w-full max-w-page px-gutter;
+}
+
+/* A soft dark patch that keeps words readable over the light. Phones dim the light itself instead. */
+@utility shaded {
+  @apply relative;
+
+  &::before {
+    content: "";
+    @apply absolute -inset-16 -z-10 rounded-[10rem] bg-night/92 blur-2xl max-md:hidden;
+  }
+}
+
+/* Glass with a cut-out top left corner. --notch is the size of the cut, --round its corners. */
+@utility notched {
+  @apply relative isolate;
+  --path:
+    from calc(var(--notch) + var(--round)) 0, hline to calc(100% - var(--round)),
+    arc to 100% var(--round) of var(--round) cw, vline to calc(100% - var(--round)),
+    arc to calc(100% - var(--round)) 100% of var(--round) cw, hline to var(--round),
+    arc to 0 calc(100% - var(--round)) of var(--round) cw,
+    vline to calc(var(--notch) + var(--round)), arc to var(--round) var(--notch) of var(--round) cw,
+    hline to calc(var(--notch) - var(--round)),
+    arc to var(--notch) calc(var(--notch) - var(--round)) of var(--round) ccw,
+    vline to var(--round), arc to calc(var(--notch) + var(--round)) 0 of var(--round) cw, close;
+  /* The same path 1px further in, so only a thin outline is left between the two. */
+  --inner:
+    move to calc(var(--notch) + var(--round)) 1px, hline to calc(100% - var(--round)),
+    arc to calc(100% - 1px) var(--round) of calc(var(--round) - 1px) cw,
+    vline to calc(100% - var(--round)),
+    arc to calc(100% - var(--round)) calc(100% - 1px) of calc(var(--round) - 1px) cw,
+    hline to var(--round), arc to 1px calc(100% - var(--round)) of calc(var(--round) - 1px) cw,
+    vline to calc(var(--notch) + var(--round)),
+    arc to var(--round) calc(var(--notch) + 1px) of calc(var(--round) - 1px) cw,
+    hline to calc(var(--notch) - var(--round)),
+    arc to calc(var(--notch) + 1px) calc(var(--notch) - var(--round)) of calc(var(--round) + 1px)
+      ccw,
+    vline to var(--round),
+    arc to calc(var(--notch) + var(--round)) 1px of calc(var(--round) - 1px) cw, close;
+
+  &::before,
+  &::after {
+    content: "";
+    @apply absolute inset-0 -z-10;
+  }
+
+  &::before {
+    @apply rounded-[var(--round)] bg-night/80;
+    clip-path: shape(var(--path));
+  }
+
+  &::after {
+    @apply bg-paper/20;
+    clip-path: shape(evenodd var(--path), var(--inner));
+  }
+}
+
+/* Big letters have space built into their left side; this lines their visible edge up. */
+@utility flush-left {
+  margin-left: -0.043em;
+}
+
+/* A line under link text that draws in from left to right and leaves to the right. */
+@utility draw-line {
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(50% + 0.7em) / 0 1px
+    content-box border-box;
+
+  && {
+    transition:
+      background-size 0.3s ease-out,
+      scale 0.2s;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-position-x: 0;
+    background-size: 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    && {
+      transition: none;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}

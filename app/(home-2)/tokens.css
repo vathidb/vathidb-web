@@ -1,0 +1,39 @@
+/* The second home page's design system: white text on black, lit in green; red marks damage. */
+@theme static {
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-text: #ffffff;
+  --color-night: #000000;
+  --color-deep: #2c5a0c;
+  --color-ice: #e4f7c8;
+  --color-sky: #a2e435;
+  --color-action: #4f8f0e;
+  --color-correction: #ff5a5f;
+
+  --font-*: initial;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* One scale that grows from the nav's size, text-small, in the nav's weight. */
+  --text-display: clamp(2rem, 1.571rem + 1.76vw, 3rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 400;
+  --text-title: clamp(1.625rem, 1.304rem + 1.32vw, 2.375rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.045em;
+  --text-title--font-weight: 400;
+  --text-heading: clamp(1.25rem, 1.036rem + 0.88vw, 1.75rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.035em;
+  --text-heading--font-weight: 400;
+  --text-lead: max(14px, clamp(1rem, 0.946rem + 0.22vw, 1.125rem));
+  --text-lead--line-height: 1.3;
+  --text-lead--letter-spacing: -0.02em;
+  --text-lead--font-weight: 400;
+  --text-small: max(13px, clamp(0.875rem, 0.821rem + 0.22vw, 1rem));
+  --text-small--line-height: 1.3;
+  --text-small--letter-spacing: -0.02em;
+
+  --container-page: 95rem;
+  --spacing-gutter: clamp(1.25rem, 3.1vw, 2.5rem);
+}
