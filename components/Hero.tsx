@@ -1,5 +1,4 @@
-import { links } from "@/lib/links";
-import { ButtonLink } from "./ButtonLink";
+import { MainActions } from "./MainActions";
 import { HeroLight } from "./HeroLight";
 import { SponsorPanel } from "./SponsorPanel";
 
@@ -16,10 +15,7 @@ export function Hero() {
               Your records are encrypted and signed. If someone edits the file without your keys,
               the next check finds it.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <ButtonLink href={links.repo} label="View on GitHub" />
-              <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
-            </div>
+            <MainActions className="mt-5" />
           </HeroLight>
           <SponsorPanel />
         </div>

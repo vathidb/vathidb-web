@@ -1,6 +1,5 @@
 Contact: mailto:security@vathidb.com
-Contact: https://github.com/vathidb/vathidb-rust/security/advisories/new
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://vathidb.com/.well-known/security.txt
-Policy: https://github.com/vathidb/vathidb-rust/blob/main/SECURITY.md
+Policy: https://github.com/vathidb/vathidb-web/blob/main/SECURITY.md
