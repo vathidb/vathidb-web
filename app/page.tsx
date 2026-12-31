@@ -4,6 +4,7 @@ import { Fit } from "@/components/Fit";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { homeData, JsonLd } from "@/components/JsonLd";
 import { Questions } from "@/components/Questions";
 import { ReadAndCheck } from "@/components/ReadAndCheck";
 import { Shape } from "@/components/Shape";
@@ -14,6 +15,7 @@ import { Start } from "@/components/Start";
 export default function Home() {
   return (
     <div className="relative isolate overflow-x-clip">
+      <JsonLd items={homeData} />
       <SmoothScroll />
       <Shape />
       <Header />
