@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 // Sponsors write in to book a spot; there is no checkout on the site.
 export const sponsorMail = `mailto:pooja@vathidb.com?subject=${encodeURIComponent("Sponsoring VathiDB")}`;
 
@@ -23,4 +25,4 @@ export const tracked = (href: string) => {
   return url.toString();
 };
 
-export const coffee = "";
+export const coffee = site.support;

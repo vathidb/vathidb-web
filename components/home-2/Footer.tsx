@@ -40,6 +40,7 @@ const menu = [
   { label: "Benchmarks", href: links.benchmarks },
   { label: "Changelog", href: links.changelog },
   { label: "Security Policy", href: links.security },
+  { label: "Buy Me a Coffee", href: links.coffee },
 ];
 
 export function Footer() {

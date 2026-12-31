@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 const repo = "https://github.com/vathidb/vathidb-rust";
 
 export const links = {
@@ -15,4 +17,5 @@ export const links = {
   commands: `${repo}#command-line`,
   verifier: `${repo}/tree/main/tools/verify`,
   sample: "/invoices.vathidb",
+  coffee: site.support,
 };

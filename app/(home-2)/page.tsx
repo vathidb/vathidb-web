@@ -1,4 +1,5 @@
 import { Attacks } from "@/components/home-2/Attacks";
+import { CoffeeFloat } from "@/components/home-2/CoffeeFloat";
 import { Fit } from "@/components/home-2/Fit";
 import { Footer } from "@/components/home-2/Footer";
 import { Header } from "@/components/home-2/Header";
@@ -26,6 +27,7 @@ export default function Home() {
         <Sponsors />
       </main>
       <Footer />
+      <CoffeeFloat />
     </div>
   );
 }

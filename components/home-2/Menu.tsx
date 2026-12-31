@@ -50,7 +50,10 @@ export function Menu() {
             </li>
           ))}
         </ul>
-        <ButtonLink href={links.repo} label="GitHub" className="mt-6 w-fit" />
+        <div className="mt-6 flex flex-wrap gap-2">
+          <ButtonLink href={links.repo} label="GitHub" />
+          <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
+        </div>
       </div>
     </div>
   );

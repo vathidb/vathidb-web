@@ -41,6 +41,7 @@ ${docsList()}
 - [Full text for AI tools](${site.url}/llms-full.txt)
 - [Brand facts](${site.url}/.well-known/brand-facts.json)
 - [Source code](${site.repo})
+- [Support the project](${site.support})
 
 ## Who makes it
 
@@ -99,6 +100,7 @@ export function brandFacts() {
     contact: site.contact,
     security: site.security,
     profiles: site.sameAs,
+    support: site.support,
     lastUpdated: lastUpdated(),
   };
 }

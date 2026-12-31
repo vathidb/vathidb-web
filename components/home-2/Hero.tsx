@@ -18,7 +18,7 @@ export function Hero() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <ButtonLink href={links.repo} label="View on GitHub" />
-              <ButtonLink href={links.docs} label="Read the docs" look="plain" />
+              <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
             </div>
           </HeroLight>
           <SponsorPanel />

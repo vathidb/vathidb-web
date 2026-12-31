@@ -30,7 +30,7 @@ export function FinalCall() {
           </h2>
           <div className="mt-6 flex flex-wrap gap-2">
             <ButtonLink href={links.repo} label="View on GitHub" />
-            <ButtonLink href={links.docs} label="Read the docs" look="plain" />
+            <ButtonLink href={links.coffee} label="Buy me a coffee" look="outline" />
           </div>
         </div>
         <div className="shaded max-md:hidden">

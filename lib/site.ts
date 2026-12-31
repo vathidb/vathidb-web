@@ -22,6 +22,7 @@ export const site = {
   org: "https://github.com/vathidb",
   contact: "contact@vathidb.com",
   security: "security@vathidb.com",
+  support: "https://buymeacoffee.com/vathidb",
   sameAs: ["https://github.com/vathidb", repo],
   indexNowKey: "50f106eb8de8cea9308144fff9a247f8",
   // Every page, with the date its content last changed, for the sitemap and IndexNow.
