@@ -1,15 +1,19 @@
 import { attacks } from "@/data/attacks";
 import { questions } from "@/data/questions";
+import { docPath, docs } from "@/data/docs";
+import { pages } from "@/lib/pages";
 import { site } from "@/lib/site";
 
 // Text for AI tools, built from the same data as the page so it never goes stale.
 const lastUpdated = () =>
-  site.pages
+  pages
     .map((p) => p.modified)
     .sort()
     .at(-1);
 
-const docsList = () => site.docs.map(([t, u, a]) => `- [${t}](${u}): ${a}`).join("\n");
+const docUrl = (slug: string) => `${site.url}${docPath(slug)}`;
+const docsList = () =>
+  docs.map((d) => `- [${d.title}](${docUrl(d.slug)}): ${d.description}`).join("\n");
 
 export function llmsText(): string {
   return `# ${site.name}
@@ -109,11 +113,11 @@ export function catalog() {
   return {
     name: site.name,
     url: site.url,
-    pages: site.pages.map((p) => ({
+    pages: pages.map((p) => ({
       url: `${site.url}${p.path}`,
       modified: p.modified,
     })),
-    docs: site.docs.map(([title, url, about]) => ({ title, url, about })),
+    docs: docs.map((d) => ({ title: d.title, url: docUrl(d.slug), about: d.description })),
     files: [
       "/llms.txt",
       "/llms-full.txt",
