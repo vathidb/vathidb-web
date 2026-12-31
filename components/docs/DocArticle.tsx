@@ -17,6 +17,20 @@ export function DocArticle({ page }: { page: DocPage }) {
   const sections = blocks.flatMap((b) => ("h" in b && (b.level ?? 2) === 2 ? [b.h] : []));
   const at = docs.indexOf(page);
   const [before, after] = [docs[at - 1], docs[at + 1]];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Docs", path: "/docs" },
+    ...(page.slug ? [{ name: page.title, path: docPath(page.slug) }] : []),
+  ];
+  const crumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: `${site.url}${t.path}`,
+    })),
+  };
   const data = {
     "@type": "TechArticle",
     "@id": `${site.url}${docPath(page.slug)}#page`,
@@ -28,7 +42,7 @@ export function DocArticle({ page }: { page: DocPage }) {
 
   return (
     <div className="relative isolate overflow-x-clip">
-      <JsonLd items={[data]} />
+      <JsonLd items={[data, crumbs]} />
       <Header />
       <div className="page-width grid gap-10 pt-32 md:grid-cols-[13rem_1fr] md:pt-40 xl:grid-cols-[13rem_1fr_12rem]">
         <details className="md:hidden">
@@ -43,7 +57,22 @@ export function DocArticle({ page }: { page: DocPage }) {
           </div>
         </aside>
         <main className="min-w-0 max-w-[72ch] text-lead">
-          <p className="text-small opacity-60">{page.group}</p>
+          <nav aria-label="Breadcrumb" className="text-small">
+            <ol className="flex flex-wrap items-center gap-2 opacity-60">
+              {trail.map((t, i) => (
+                <li key={t.path} className="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden>/</span>}
+                  {i < trail.length - 1 ? (
+                    <Link href={t.path} className="hover:opacity-100 hover:text-sky">
+                      {t.name}
+                    </Link>
+                  ) : (
+                    <span aria-current="page">{t.name}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
           <h1 className="mt-2 text-display">{page.title}</h1>
           <p className="mt-4 opacity-80">{page.description}</p>
           <Blocks blocks={blocks} />
