@@ -1,8 +1,8 @@
 import type { WebGLRenderer } from "three";
-import type { Drawing, Three } from "@/components/home-2/Scene";
+import type { Drawing, Three } from "@/components/Scene";
 import { poses, type Pose } from "./shapePoses";
 import { dashFragment, dashVertex, glowFragment, glowVertex } from "./shapeShader";
-import { themeColour } from "@/components/home-2/themeColour";
+import { themeColour } from "@/components/themeColour";
 
 const around = 150;
 const along = 76;

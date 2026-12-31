@@ -3,7 +3,7 @@ import { DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
-import "./home-2.css";
+import "./globals.css";
 
 const sans = DM_Sans({
   subsets: ["latin"],

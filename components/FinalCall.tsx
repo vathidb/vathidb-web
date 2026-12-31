@@ -1,4 +1,4 @@
-import { Symbol } from "@/components/home-2/Symbol";
+import { Symbol } from "@/components/Symbol";
 import { links } from "@/lib/links";
 import { ShieldArt } from "./art/ShieldArt";
 import { ButtonLink } from "./ButtonLink";

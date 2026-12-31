@@ -28,7 +28,7 @@ Never open a pull request straight into `main`, and never push to either branch 
 - No file over 300 lines; split components into small, reusable pieces.
 - One-line comments, only where the code needs explaining.
 - Icons come from `react-icons`, imported from its subpaths.
-- Use the colours and type in `app/(home-2)/tokens.css`; don't add new ones without a design discussion.
+- Use the colours and type in `app/tokens.css`; don't add new ones without a design discussion.
 
 ## License
 
