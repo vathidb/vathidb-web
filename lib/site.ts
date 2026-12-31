@@ -26,7 +26,12 @@ export const site = {
   sameAs: ["https://github.com/vathidb", repo],
   indexNowKey: "50f106eb8de8cea9308144fff9a247f8",
   // Every page, with the date its content last changed, for the sitemap and IndexNow.
-  pages: [{ path: "/", modified: "2026-12-31" }],
+  pages: [
+    { path: "/", modified: "2026-12-31" },
+    { path: "/privacy", modified: "2026-12-31" },
+  ],
+  // Tag Manager loads every analytics tool, and only after the visitor says yes.
+  tagManager: "GTM-M45JS2BZ",
   docs: [
     [
       "README",
@@ -49,3 +54,14 @@ export const site = {
     ],
   ] as [title: string, url: string, about: string][],
 } as const;
+
+// Given to every page: a page's own openGraph replaces the inherited share image.
+export const shareImages = [
+  {
+    url: "/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: site.title,
+    type: "image/png",
+  },
+];

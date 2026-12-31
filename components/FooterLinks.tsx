@@ -1,6 +1,13 @@
-type Props = { items: { label: string; href: string }[]; className: string };
+import type { ReactNode } from "react";
 
-export function FooterLinks({ items, className }: Props) {
+type Props = {
+  items: { label: string; href: string }[];
+  className: string;
+  // One more entry that isn't a link, such as a button.
+  extra?: ReactNode;
+};
+
+export function FooterLinks({ items, className, extra }: Props) {
   return (
     <ul className={`flex ${className}`}>
       {items.map(({ label, href }) => (
@@ -10,6 +17,7 @@ export function FooterLinks({ items, className }: Props) {
           </a>
         </li>
       ))}
+      {extra && <li>{extra}</li>}
     </ul>
   );
 }
