@@ -25,10 +25,25 @@ export function DocArticle({ page }: { page: DocPage }) {
     description: page.description,
     isPartOf: { "@id": `${site.url}/#site` },
   };
+  // Home > Docs > this page, so search results show where the page sits.
+  const trail = [
+    { name: site.name, url: site.url },
+    { name: "Docs", url: `${site.url}/docs` },
+    ...(page.slug ? [{ name: page.title, url: `${site.url}${docPath(page.slug)}` }] : []),
+  ];
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: t.url,
+    })),
+  };
 
   return (
     <div className="relative isolate overflow-x-clip">
-      <JsonLd items={[data]} />
+      <JsonLd items={[data, breadcrumbs]} />
       <Header />
       <div className="page-width grid gap-10 pt-32 md:grid-cols-[13rem_1fr] md:pt-40 xl:grid-cols-[13rem_1fr_12rem]">
         <details className="md:hidden">

@@ -11,9 +11,12 @@ export const findDoc = (slug: string) => docs.find((d) => d.slug === slug);
 // Title, description, canonical link and share card for one docs page.
 export function docMetadata({ slug, title, description }: DocPage): Metadata {
   const url = docPath(slug);
-  const full = `${title} · VathiDB docs`;
+  // Absolute, so the layout's " - VathiDB" isn't added after "VathiDB" again.
+  const full = slug
+    ? `${title} · VathiDB documentation`
+    : "VathiDB docs: introduction and overview";
   return {
-    title: full,
+    title: { absolute: full },
     description,
     alternates: { canonical: url },
     openGraph: { type: "article", url, title: full, description, images },
