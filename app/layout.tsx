@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { JsonLd } from "@/components/JsonLd";
-import { site } from "@/lib/site";
+import { Analytics } from "@/components/Analytics";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { shareImages as images, site } from "@/lib/site";
 import "./globals.css";
 
 const sans = DM_Sans({
@@ -10,17 +11,6 @@ const sans = DM_Sans({
   style: ["normal", "italic"],
   variable: "--font-dm-sans",
 });
-
-// Passed explicitly: a page's own openGraph replaces the inherited share image.
-const images = [
-  {
-    url: "/opengraph-image.png",
-    width: 1200,
-    height: 630,
-    alt: site.title,
-    type: "image/png",
-  },
-];
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,12 +34,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomeLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={sans.variable}>
       <body>
-        <JsonLd />
         {children}
+        <ConsentBanner />
+        <Analytics />
       </body>
     </html>
   );

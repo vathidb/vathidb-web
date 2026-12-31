@@ -1,4 +1,5 @@
 import { Credits } from "@/components/Credits";
+import { CookieSettings } from "@/components/CookieSettings";
 import { links } from "@/lib/links";
 import { FinalCall } from "./FinalCall";
 import { FooterLinks } from "./FooterLinks";
@@ -21,7 +22,7 @@ const columns = [
     items: [
       { label: "GitHub", href: links.repo },
       { label: "Ask a Question", href: links.issues },
-      { label: "Sponsors", href: "#sponsors" },
+      { label: "Sponsors", href: "/#sponsors" },
     ],
   },
   {
@@ -40,6 +41,7 @@ const menu = [
   { label: "Benchmarks", href: links.benchmarks },
   { label: "Changelog", href: links.changelog },
   { label: "Security Policy", href: links.security },
+  { label: "Privacy", href: "/privacy" },
   { label: "Buy Me a Coffee", href: links.coffee },
 ];
 
@@ -64,7 +66,11 @@ export function Footer() {
             <div className="relative mt-12 flex flex-wrap items-center justify-between gap-x-8 border-t border-paper/15 pt-4 text-small md:mt-16">
               <p>© 2026 VathiDB</p>
               <nav aria-label="Documents">
-                <FooterLinks items={menu} className="flex-wrap gap-x-6 md:gap-x-10" />
+                <FooterLinks
+                  items={menu}
+                  extra={<CookieSettings />}
+                  className="flex-wrap gap-x-6 md:gap-x-10"
+                />
               </nav>
             </div>
             <Credits className="relative mt-6 text-small" linkColour="text-sky" />
