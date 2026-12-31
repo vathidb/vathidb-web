@@ -22,8 +22,8 @@ education, nationality, personal appearance, race, religion, or sexual identity 
 
 ## Enforcement
 
-Report problems privately to the maintainers through the contact on the
-[repository owner's GitHub profile](https://github.com/poojagosika). All reports are kept
+Report problems privately to the maintainers at
+[contact@vathidb.com](mailto:contact@vathidb.com). All reports are kept
 confidential. Maintainers may warn, temporarily ban or permanently ban anyone who violates
 this code.
 

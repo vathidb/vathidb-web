@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { startLight } from "./heroLight";
+import { startLight } from "./heroLightField";
 import { Ray } from "./heroRay";
 
 // Light over scrambled characters that follows the mouse, with the hero's words on top.
