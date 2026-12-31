@@ -25,34 +25,13 @@ export const site = {
   support: "https://buymeacoffee.com/vathidb",
   sameAs: ["https://github.com/vathidb", repo],
   indexNowKey: "50f106eb8de8cea9308144fff9a247f8",
-  // Every page, with the date its content last changed, for the sitemap and IndexNow.
+  // Pages outside the docs, with the date their content last changed; lib/pages.ts adds the docs.
   pages: [
     { path: "/", modified: "2026-12-31" },
     { path: "/privacy", modified: "2026-12-31" },
   ],
   // Tag Manager loads every analytics tool, and only after the visitor says yes.
   tagManager: "GTM-M45JS2BZ",
-  docs: [
-    [
-      "README",
-      `${repo}/blob/main/README.md`,
-      "what it does, the library example and the command line",
-    ],
-    [
-      "Threat model",
-      `${repo}/blob/main/docs/THREAT_MODEL.md`,
-      "what it defends against and what it doesn't",
-    ],
-    ["Cryptography", `${repo}/blob/main/docs/CRYPTOGRAPHY.md`, "every algorithm used"],
-    ["File format", `${repo}/blob/main/docs/FORMAT.md`, "every byte of the file"],
-    ["Security policy", `${repo}/blob/main/SECURITY.md`, "how to report a vulnerability"],
-    ["Architecture", `${repo}/blob/main/docs/ARCHITECTURE.md`, "how the pieces fit together"],
-    [
-      "Benchmarks",
-      `${repo}/blob/main/docs/BENCHMARKS.md`,
-      "baseline speed and the machine it was measured on",
-    ],
-  ] as [title: string, url: string, about: string][],
 } as const;
 
 // Given to every page: a page's own openGraph replaces the inherited share image.

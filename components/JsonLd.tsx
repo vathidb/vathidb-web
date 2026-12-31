@@ -31,7 +31,7 @@ export const homeData = [
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux, macOS, Windows",
     softwareVersion: site.version,
-    license: "https://github.com/vathidb/vathidb-rust#license",
+    license: `${site.url}/docs/license`,
     codeRepository: site.repo,
     programmingLanguage: site.language,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
