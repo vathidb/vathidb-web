@@ -1,0 +1,33 @@
+import { Attacks } from "@/components/Attacks";
+import { CoffeeFloat } from "@/components/CoffeeFloat";
+import { Fit } from "@/components/Fit";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { Questions } from "@/components/Questions";
+import { ReadAndCheck } from "@/components/ReadAndCheck";
+import { Shape } from "@/components/Shape";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Sponsors } from "@/components/Sponsors";
+import { Start } from "@/components/Start";
+
+export default function Home() {
+  return (
+    <div className="relative isolate overflow-x-clip">
+      <SmoothScroll />
+      <Shape />
+      <Header />
+      <main className="grid grid-cols-1 gap-25 md:gap-50">
+        <Hero />
+        <ReadAndCheck />
+        <Attacks />
+        <Fit />
+        <Start />
+        <Questions />
+        <Sponsors />
+      </main>
+      <Footer />
+      <CoffeeFloat />
+    </div>
+  );
+}

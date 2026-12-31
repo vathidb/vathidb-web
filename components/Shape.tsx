@@ -1,6 +1,6 @@
 "use client";
 
-import { Scene } from "@/components/home-2/Scene";
+import { Scene } from "@/components/Scene";
 import { buildShape } from "./shapeScene";
 
 // A ring of light behind the whole page.
