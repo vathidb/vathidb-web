@@ -1,4 +1,22 @@
 {
   "/": "encrypted database",
-  "/privacy": "privacy"
+  "/privacy": "privacy",
+  "/docs": "introduction",
+  "/docs/quick-start": "quick start",
+  "/docs/documents": "queries",
+  "/docs/access": "keys",
+  "/docs/operations": "back up",
+  "/docs/vision": "vision",
+  "/docs/architecture": "architecture",
+  "/docs/cryptography": "cryptography",
+  "/docs/threat-model": "threat model",
+  "/docs/file-format": "file format",
+  "/docs/benchmarks": "benchmarks",
+  "/docs/dependencies": "dependencies",
+  "/docs/security-policy": "security",
+  "/docs/contributing": "contribut",
+  "/docs/changelog": "changelog",
+  "/docs/verifier": "verifier",
+  "/docs/license": "license",
+  "/docs/code-of-conduct": "conduct"
 }

@@ -1,4 +1,5 @@
 // Tells Bing and other IndexNow engines about every page, only when the production branch is built.
+import { readFileSync } from "node:fs";
 import { site } from "../lib/site.ts";
 
 const branch = process.env.CF_PAGES_BRANCH ?? process.env.WORKERS_CI_BRANCH ?? "";
@@ -11,7 +12,10 @@ const body = {
   host,
   key: site.indexNowKey,
   keyLocation: `${site.url}/${site.indexNowKey}.txt`,
-  urlList: site.pages.map((p) => `${site.url}${p.path}`),
+  // Every page the build put in the sitemap.
+  urlList: [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(
+    (m) => m[1],
+  ),
 };
 try {
   const res = await fetch("https://api.indexnow.org/indexnow", {
