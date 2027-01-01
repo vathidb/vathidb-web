@@ -28,6 +28,7 @@ export const site = {
   // Pages outside the docs, with the date their content last changed; lib/pages.ts adds the docs.
   pages: [
     { path: "/", modified: "2026-12-31" },
+    { path: "/about", modified: "2027-01-01" },
     { path: "/privacy", modified: "2026-12-31" },
   ],
   // Tag Manager loads every analytics tool, and only after the visitor says yes.

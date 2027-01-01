@@ -6,6 +6,7 @@ const keyphrases = JSON.parse(readFileSync("seo-keyphrases.json", "utf8"));
 const pages = existsSync("out")
   ? readdirSync("out", { recursive: true })
       .filter((f) => f.endsWith(".html") && !/(^|\/)_|404/.test(f))
+      .map((f) => f.replaceAll("\\", "/"))
       .map((f) => [`/${f.replace(/(^|\/)?index\.html$/, "").replace(/\.html$/, "")}`, `out/${f}`])
   : [];
 const text = (s) =>
