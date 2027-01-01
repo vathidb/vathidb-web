@@ -1,7 +1,7 @@
 import { questions } from "@/data/questions";
 import { site } from "@/lib/site";
 
-// Structured data for search engines: who makes VathiDB and the site, on every page.
+// Structured data for search engines: who makes VathiDB, on every page.
 const base = [
   {
     "@type": "Organization",
@@ -13,17 +13,18 @@ const base = [
     email: site.contact,
     sameAs: site.sameAs,
   },
+];
+
+// The homepage adds the site's name for search results, the software and its FAQ.
+export const homeData = [
   {
     "@type": "WebSite",
     "@id": `${site.url}/#site`,
     name: site.name,
-    url: site.url,
+    alternateName: site.alternateNames,
+    url: `${site.url}/`,
     publisher: { "@id": `${site.url}/#org` },
   },
-];
-
-// The homepage adds the software and its FAQ.
-export const homeData = [
   {
     "@type": "SoftwareApplication",
     name: site.name,

@@ -3,12 +3,12 @@ const repo = "https://github.com/vathidb/vathidb-rust";
 
 export const site = {
   name: "VathiDB",
-  alternateNames: ["vathidb", "Vathi DB"],
+  alternateNames: ["Vathi DB", "vathidb"],
   url: "https://vathidb.com",
-  title: "VathiDB: an encrypted database that catches tampering",
+  title: "VathiDB: Encrypted database that catches tampering",
   tagline: "Your data, your keys, your proof.",
   description:
-    "VathiDB is an encrypted database that signs every record. If someone edits the file without your keys, the next check finds it.",
+    "VathiDB is an encrypted embedded database for Rust that signs every record. If someone edits the file without your keys, the next check finds it.",
   maker: "Pooja Gosika",
   released: "2027-01-01",
   install: 'vathidb = { git = "https://github.com/vathidb/vathidb-rust", branch = "main" }',
@@ -27,7 +27,7 @@ export const site = {
   indexNowKey: "50f106eb8de8cea9308144fff9a247f8",
   // Pages outside the docs, with the date their content last changed; lib/pages.ts adds the docs.
   pages: [
-    { path: "/", modified: "2026-12-31" },
+    { path: "/", modified: "2027-01-01" },
     { path: "/about", modified: "2027-01-01" },
     { path: "/privacy", modified: "2026-12-31" },
   ],
@@ -45,3 +45,6 @@ export const shareImages = [
     type: "image/png",
   },
 ];
+
+// Given to every page's openGraph, which replaces the layout's rather than adding to it.
+export const shareBase = { siteName: site.name, locale: "en_US", images: shareImages };

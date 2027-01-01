@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { cookies, sections, updated } from "@/data/privacy";
-import { shareImages as images, site } from "@/lib/site";
+import { shareBase, shareImages as images, site } from "@/lib/site";
 
 const title = "Privacy and cookie policy";
 const description =
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { type: "website", url: "/privacy", title, description, images },
+  openGraph: { ...shareBase, type: "website", url: "/privacy", title, description, images },
   twitter: { card: "summary_large_image", title, description, images },
 };
 

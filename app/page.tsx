@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Attacks } from "@/components/Attacks";
 import { CoffeeFloat } from "@/components/CoffeeFloat";
 import { Fit } from "@/components/Fit";
@@ -11,6 +12,19 @@ import { Shape } from "@/components/Shape";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Sponsors } from "@/components/Sponsors";
 import { Start } from "@/components/Start";
+import { shareBase, site } from "@/lib/site";
+
+// The homepage's own canonical; every other page sets its own.
+export const metadata: Metadata = {
+  alternates: { canonical: `${site.url}/` },
+  openGraph: {
+    ...shareBase,
+    type: "website",
+    url: `${site.url}/`,
+    title: site.title,
+    description: site.description,
+  },
+};
 
 export default function Home() {
   return (

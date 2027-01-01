@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { brandFacts } from "@/lib/ai";
 import { links } from "@/lib/links";
-import { shareImages as images, site } from "@/lib/site";
+import { shareBase, shareImages as images, site } from "@/lib/site";
 
 const title = "About VathiDB: who makes it and what it is";
 const description =
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
-  openGraph: { type: "website", url: "/about", title, description, images },
+  openGraph: { ...shareBase, type: "website", url: "/about", title, description, images },
   twitter: { card: "summary_large_image", title, description, images },
 };
 
