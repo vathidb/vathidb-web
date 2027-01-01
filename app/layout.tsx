@@ -16,14 +16,12 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s - ${site.name}` },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: site.name,
     title: site.title,
     description: site.description,
