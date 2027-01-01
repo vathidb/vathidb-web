@@ -43,6 +43,7 @@ ${docsList()}
 ## More
 
 - [Full text for AI tools](${site.url}/llms-full.txt)
+- [About VathiDB](${site.url}/about)
 - [Brand facts](${site.url}/.well-known/brand-facts.json)
 - [Source code](${site.repo})
 - [Support the project](${site.support})
