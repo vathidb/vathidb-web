@@ -5,8 +5,7 @@ Thanks for helping! This guide explains how changes get from an idea to `develop
 ## Branches
 
 - **`develop`** is where all work lands. Every pull request targets `develop`.
-- **`main`** holds the live site. When a release is ready, a maintainer opens a pull request from
-  `develop` into `main`.
+- **`main`** holds the live site. Maintainers release `develop` to `main`.
 
 Never open a pull request straight into `main`, and never push to either branch directly.
 
@@ -20,8 +19,7 @@ Never open a pull request straight into `main`, and never push to either branch 
 5. **Open a pull request into `develop`** and fill in the template. Add screenshots for visual changes,
    on desktop and mobile.
 6. **Review:** the maintainer reviews every pull request, and CI must be green.
-7. **Merge:** maintainers squash-merge into `develop`. Release pull requests from `develop` into
-   `main` use a merge commit, so the two branches keep the same history.
+7. **Merge:** maintainers squash-merge into `develop`.
 
 ## Code standards
 

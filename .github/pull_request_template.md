@@ -1,4 +1,4 @@
-<!-- Pull requests go into `develop`. Only release pull requests go from `develop` into `main`. -->
+<!-- Pull requests go into `develop`. Maintainers handle releases to `main`. -->
 
 ## Summary
 
